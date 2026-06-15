@@ -125,6 +125,8 @@ description: Universal Document Analysis Framework (UDAF) — 通用文档分析
 
 对于特定文档类型，可追加专用输出模板。读取 `references/output-templates.md` 获取详细模板。
 
+**自动保存报告：** 分析完成后，将报告保存为 `{原文档名}_分析报告.md`，与原文档放在同一目录。
+
 ---
 
 ## 混合类型文档处理
