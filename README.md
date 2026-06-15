@@ -31,11 +31,11 @@
 
 本项目支持 **全局安装** 和 **项目安装** 两种方式，请根据需求选择：
 
-### 方式一：全局安装（推荐）
+### 方式一：全局安装
 
 适用于所有项目都可使用 UDAF Skill 的场景。
 
-**Claude Code 用户：**
+**Claude Code：**
 ```bash
 # 克隆仓库
 git clone https://github.com/yay0128/skill-udaf.git
@@ -45,18 +45,29 @@ mkdir -p ~/.claude/skills
 cp -r skill-udaf ~/.claude/skills/skill-udaf
 ```
 
-**其他 Agent 平台：**
+**Codex：**
 ```bash
-# OpenCode / OpenClaw
-skill install udaf
+# 克隆仓库
+git clone https://github.com/yay0128/skill-udaf.git
 
-# Gemini CLI
+# 创建全局 Skill 目录并复制
+mkdir -p ~/.codex/skills
+cp -r skill-udaf ~/.codex/skills/skill-udaf
+```
+
+**OpenCode / OpenClaw：**
+```bash
+skill install udaf
+```
+
+**Gemini CLI：**
+```bash
 activate_skill udaf
 ```
 
 ---
 
-### 方式二：项目安装（推荐）
+### 方式二：项目安装
 
 适用于只在特定项目中使用 UDAF 的场景，不影响其他项目。
 
@@ -72,7 +83,7 @@ mkdir -p .claude/skills
 ln -s skill-udaf .claude/skills/skill-udaf
 ```
 
-**项目目录结构：**
+**Claude Code 项目结构：**
 ```
 your-project/
 ├── .claude/
@@ -81,8 +92,19 @@ your-project/
 ├── skill-udaf/        ← Skill 源码
 │   ├── SKILL.md
 │   └── references/
-├── ...
 └── CLAUDE.md           ← 可选：添加项目说明
+```
+
+**Codex 项目结构：**
+```
+your-project/
+├── .codex/
+│   └── skills/
+│       └── skill-udaf → ../../skill-udaf  (符号链接)
+├── skill-udaf/        ← Skill 源码
+│   ├── SKILL.md
+│   └── references/
+└── CODEX.md            ← 可选：添加项目说明
 ```
 
 **两种安装方式对比：**
@@ -130,7 +152,8 @@ skill-udaf/
 │   ├── type6-research-decision.md    # 研究决策型文档拆解法
 │   ├── type7-cognition-sediment.md   # 认知沉淀型文档拆解法
 │   ├── ai-docs-ctoe.md               # AI 文档 CTOE 模型
-│   └── output-templates.md           # 标准输出模板库
+│   ├── output-templates.md           # 标准输出模板库
+│   └── codex-tools.md                # Codex 工具映射参考
 ├── assets/                           # 资源文件（预留）
 ├── README.md                         # 本文件
 └── LICENSE                           # MIT 许可证
@@ -221,6 +244,10 @@ skill-udaf/
 
 - [AgentSkills 规范](https://github.com/AgentSkills/spec)
 - [ClawHub - Skill 市场](https://clawhub.dev)
-- [OpenCode](https://opencode.dev) - 支持 Skill 的 AI 编码 Agent
+- [Claude Code](https://claude.com/claude-code) - Anthropic 官方 CLI 工具
+- [Codex](https://codex.ai) - OpenAI AI 编程助手
+- [OpenCode](https://opencode.dev) - SST 出品的开源编码 Agent
 - [OpenClaw](https://openclaw.dev) - 多通道 AI 网关
 - [Gemini CLI](https://ai.google.dev) - Google 官方 CLI 工具
+- [Cursor](https://cursor.sh) - AI 驱动的代码编辑器
+- [Junie](https://jetbrains.com/junie) - JetBrains AI 编码助手
