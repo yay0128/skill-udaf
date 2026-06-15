@@ -1,13 +1,13 @@
-# UDAF — 通用文档分析框架 (AgentSkill)
+# Document Analysis — 通用文档分析框架 (AgentSkill)
 
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![AgentSkills](https://img.shields.io/badge/AgentSkills-Standard-green.svg)](https://github.com/AgentSkills/spec)
 
-**UDAF (Universal Document Analysis Framework)** 是一个结构化的文档分析框架，通过标准化的识别→拆解→评价→输出流程，将任何类型的文档转化为可操作的分析结果。
+**Document Analysis** 是一个结构化的文档分析框架，通过标准化的识别→拆解→评价→输出流程，将任何类型的文档转化为可操作的分析结果。
 
 ## 🎯 适用场景
 
-当你需要以下操作时使用 UDAF：
+当你需要以下操作时使用此 Skill：
 - 分析、拆解、剖析、评价任何类型的文档
 - 识别合同风险、PRD完整性、通知要点
 - 提取关键信息、判断文档质量
@@ -33,7 +33,7 @@
 
 在 Claude Code、Codex、OpenClaw 等支持 Skill 的 Agent 中，直接说：
 
-> **帮我安装这个 skill：https://github.com/yay0128/skill-udaf**
+> **帮我安装这个 skill：https://github.com/yay0128/skill-document-analysis**
 
 Agent 会自动 clone 到对应目录，无需手动处理路径。
 
@@ -49,14 +49,14 @@ Agent 会自动 clone 到对应目录，无需手动处理路径。
 
 **Claude Code：**
 ```bash
-git clone https://github.com/yay0128/skill-udaf.git
+git clone https://github.com/yay0128/skill-document-analysis.git
 mkdir -p ~/.claude/skills
 cp -r skill-udaf ~/.claude/skills/skill-udaf
 ```
 
 **Codex：**
 ```bash
-git clone https://github.com/yay0128/skill-udaf.git
+git clone https://github.com/yay0128/skill-document-analysis.git
 mkdir -p ~/.codex/skills
 cp -r skill-udaf ~/.codex/skills/skill-udaf
 ```
@@ -79,7 +79,7 @@ activate_skill udaf
 
 ```bash
 cd your-project
-git clone https://github.com/yay0128/skill-udaf.git
+git clone https://github.com/yay0128/skill-document-analysis.git
 mkdir -p .claude/skills
 ln -s skill-udaf .claude/skills/skill-udaf
 ```
