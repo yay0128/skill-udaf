@@ -29,28 +29,34 @@
 
 ## 🚀 安装方式
 
-本项目支持 **全局安装** 和 **项目安装** 两种方式，请根据需求选择：
+### ⭐ 最简单的方式：一句话安装
 
-### 方式一：全局安装
+在 Claude Code、Codex、OpenClaw 等支持 Skill 的 Agent 中，直接说：
+
+> **帮我安装这个 skill：https://github.com/yay0128/skill-udaf**
+
+Agent 会自动 clone 到对应目录，无需手动处理路径。
+
+---
+
+### 手动安装
+
+如需手动安装，提供 **全局安装** 和 **项目安装** 两种方式：
+
+#### 全局安装
 
 适用于所有项目都可使用 UDAF Skill 的场景。
 
 **Claude Code：**
 ```bash
-# 克隆仓库
 git clone https://github.com/yay0128/skill-udaf.git
-
-# 创建全局 Skill 目录并复制
 mkdir -p ~/.claude/skills
 cp -r skill-udaf ~/.claude/skills/skill-udaf
 ```
 
 **Codex：**
 ```bash
-# 克隆仓库
 git clone https://github.com/yay0128/skill-udaf.git
-
-# 创建全局 Skill 目录并复制
 mkdir -p ~/.codex/skills
 cp -r skill-udaf ~/.codex/skills/skill-udaf
 ```
@@ -67,44 +73,24 @@ activate_skill udaf
 
 ---
 
-### 方式二：项目安装
+#### 项目安装
 
 适用于只在特定项目中使用 UDAF 的场景，不影响其他项目。
 
 ```bash
-# 进入你的项目目录
 cd your-project
-
-# 克隆仓库作为子模块（可选）或直接复制
 git clone https://github.com/yay0128/skill-udaf.git
-
-# 创建项目级 Skill 配置
 mkdir -p .claude/skills
 ln -s skill-udaf .claude/skills/skill-udaf
 ```
 
-**Claude Code 项目结构：**
+**项目目录结构：**
 ```
 your-project/
-├── .claude/
-│   └── skills/
-│       └── skill-udaf → ../../skill-udaf  (符号链接)
+├── .claude/skills/
+│   └── skill-udaf → ../../skill-udaf  (符号链接)
 ├── skill-udaf/        ← Skill 源码
-│   ├── SKILL.md
-│   └── references/
-└── CLAUDE.md           ← 可选：添加项目说明
-```
-
-**Codex 项目结构：**
-```
-your-project/
-├── .codex/
-│   └── skills/
-│       └── skill-udaf → ../../skill-udaf  (符号链接)
-├── skill-udaf/        ← Skill 源码
-│   ├── SKILL.md
-│   └── references/
-└── CODEX.md            ← 可选：添加项目说明
+└── CLAUDE.md           ← 可选
 ```
 
 **两种安装方式对比：**
@@ -115,18 +101,6 @@ your-project/
 | 影响范围 | 修改影响全局 | 不影响其他项目 |
 | 卸载方式 | 删除全局目录 | 删除项目符号链接 |
 | 适用场景 | 通用工具、所有项目 | 项目定制、团队共享 |
-
----
-
-### 方式三：从 ClawHub 安装
-
-```bash
-# OpenCode / OpenClaw
-skill install udaf
-
-# Gemini CLI
-activate_skill udaf
-```
 
 ### 使用方法
 
